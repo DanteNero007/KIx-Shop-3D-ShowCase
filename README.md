@@ -1,70 +1,68 @@
+# KIX 3D — Headless 3D Sneaker E-commerce with Interactive WebGL Customizer
 
+🌐 **🇺🇸 English** | [🇧🇷 Português (Brasil)](./README.pt-BR.md)
 
-
-# KIX 3D — E-commerce Headless de Tênis com Visualizador & Customizador 3D Interativo
-
-![Status](https://img.shields.io/badge/Status-Portf%C3%B3lio%20%7C%20MVP%20Completo-2F6B3A?style=for-the-badge)
-![Code Visibility](https://img.shields.io/badge/C%C3%B3digo--Fonte-Projeto%20Privado-111111?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Portfolio%20%7C%20Complete%20MVP-2F6B3A?style=for-the-badge)
+![Code Visibility](https://img.shields.io/badge/Source%20Code-Private%20Repository-111111?style=for-the-badge)
 ![Astro](https://img.shields.io/badge/Astro-5.x%20SSR-E10600?style=for-the-badge)
 ![React](https://img.shields.io/badge/React-18.3-111111?style=for-the-badge)
 ![Three.js](https://img.shields.io/badge/Three.js%20%2B%20R3F-WebGL%203D-111111?style=for-the-badge)
 ![Wix Headless](https://img.shields.io/badge/Wix-Headless%20%2B%20CLI-2563EB?style=for-the-badge)
 ![PostHog](https://img.shields.io/badge/PostHog-Analytics%20%2B%20SSR%20Proxy-F6A21A?style=for-the-badge)
 
-> **🔒 Aviso sobre o Repositório:** Este é o **repositório público de apresentação (Showcase)** do projeto **KIX 3D**. O código-fonte completo é mantido em **repositório privado**, pois esta arquitetura também serve de fundação comercial para uma futura loja real de calçados sob demanda. Aqui você encontra a demonstração, o desenho completo da arquitetura, a stack e todas as decisões de engenharia tomadas durante a construção.
+> **🔒 Repository Notice:** This is the **public showcase repository** for **KIX 3D**. The complete source code lives in a **private repository**, as this architecture also serves as the commercial foundation for an upcoming custom-made sneaker store. Here you will find the live walkthrough video, full system architecture, technology stack, and key engineering decisions (ADRs).
 
 ---
 
-## 🎥 Demonstração em Vídeo
+## 🎥 Video Walkthrough
 
-> _Assista à navegação completa pela loja: Vitrine → Exploração com Filtros → Página de Produto → Visualizador 3D 360° (incluindo sola) → Customizador 3D por Partes → Swatches Proporcionais & Designs Salvos → Carrinho com `Design code` → Wix Hosted Checkout → Confirmação & Histórico de Pedidos._
->
-> https://github.com/user-attachments/assets/58f9fee6-6ece-400c-a850-68cf131c0a5d
+_Full end-to-end store walkthrough: Home Storefront → Catalog & Filters → Product Detail → 360° Interactive 3D Viewer (including outsole inspection) → Per-Part 3D Customizer → Proportional Color Swatches & Saved Designs → Cart with `Design code` → Wix Hosted Checkout → Order Confirmation & Order History._
 
-
----
-
-## 🚀 Sobre o Projeto
-
-O **KIX 3D** é uma plataforma de e-commerce *headless* de tênis personalizáveis (*Print-on-Demand / Custom-Made*) projetada com foco em **performance, experiência visual editorial, 3D interativo em WebGL, segurança server-side e observabilidade ponta a ponta**.
-
-### O que o cliente faz na plataforma
-- **Navega e filtra um catálogo real:** 12 modelos exclusivos em 11 categorias aninhadas, com busca, filtro de faixa de preço, seleção de cores e ordenação integrada ao backend.
-- **Inspeciona cada tênis em 3D (360° + Sola):** alterna entre fotos de estúdio e um visualizador interativo em **React Three Fiber / Three.js** carregado sob demanda (*lazy*), com fallback automático para fotos se WebGL não estiver disponível.
-- **Personaliza cada parte do calçado ao vivo:** altera individualmente **Upper, Sole, Accent e Laces** a partir da cor selecionada, visualiza um **swatch circular proporcional** ao lado das cores padrão e salva seus designs na própria conta.
-- **Compra levando o código do design até o pedido:** toda personalização gera automaticamente um `Design code` (`KIX-XXXXXX`) sincronizado no modificador nativo de texto do produto, exibido com o swatch proporcional no `/cart` e gravado no pedido final após o **Wix Hosted Checkout**.
-- **Gerencia conta, designs e histórico de pedidos:** login tradicional, Google OAuth, verificação de e-mail, recuperação de senha, designs salvos por usuário e histórico de pedidos autenticado em `/account`.
+https://github.com/user-attachments/assets/58f9fee6-6ece-400c-a850-68cf131c0a5d
 
 ---
 
-## 🏗️ Arquitetura do Sistema
+## 🚀 Overview
+
+**KIX 3D** is a headless print-on-demand / custom-made sneaker e-commerce platform engineered for **fast SSR delivery, editorial UI fidelity, interactive browser 3D, server-side security, and full-funnel observability**.
+
+### Core Shopper Experience
+- **Real Catalog & Server-Driven Filtering:** 12 original sneaker silhouettes across 11 nested categories with search, price range, color facets, and live sorting.
+- **Interactive 360° 3D Sneaker Viewer (Including Outsole):** Switch seamlessly between studio photos and a lazy-loaded **React Three Fiber / Three.js** WebGL viewer with automatic fallback to photography if WebGL is unavailable.
+- **Real-Time Per-Part 3D Customizer:** Recolor individual sneaker zones (**Upper, Sole, Accent, Laces**) starting from the selected colorway, displayed beside standard color options as **proportional circular swatches**, with member-owned design persistence.
+- **End-to-End `Design code` Order Pipeline:** Every custom colorway generates a `KIX-XXXXXX` code synced to the product's native free-text modifier, displayed alongside its proportional swatch in `/cart`, and carried straight through **Wix Hosted Checkout** into the final order.
+- **Member Accounts & Order History:** Full authentication (email/password, Google OAuth, email verification, password recovery), saved custom designs, and authenticated order history at `/account`.
+
+---
+
+## 🏗️ System Architecture
 
 ```mermaid
 flowchart TB
-    subgraph Client["Navegador do Cliente (Astro Islands + React 18)"]
-        UI["Design System Kix\n(Tokens centralizados + Primitivos Astro/React)"]
-        PDP["PDP + Visualizador & Customizador 3D\n(R3F Lazy + MeshoptDecoder local)"]
-        CartUI["Carrinho (/cart), /thank-you & Conta (/account)"]
+    subgraph Client["Browser Client (Astro Islands + React 18)"]
+        UI["Kix Design System\n(Centralized CSS Tokens + Astro/React Primitives)"]
+        PDP["PDP + 3D Viewer & Customizer\n(Lazy R3F + Local MeshoptDecoder)"]
+        CartUI["Cart (/cart), /thank-you & Account (/account)"]
     end
 
-    subgraph AstroSSR["Camada SSR (Astro 5 + Wix Hosting Adapter)"]
-        Pages["Rotas SSR\n/, /shop, /category/[slug], /products/[slug],\n/cart, /thank-you, /signin, /signup, /account"]
-        OrdersAPI["Endpoint Seguro /api/orders\n(Valida sessão Member antes de auth.elevate)"]
-        PHProxy["Proxy Reverso PostHog /kx/*\n(Bypass de adblockers + mascara PII)"]
-        Middleware["Middleware de Sessão\n(Auto-recuperação de cookie revogado 403)"]
+    subgraph AstroSSR["SSR Layer (Astro 5 + Wix Hosting Adapter)"]
+        Pages["SSR Routes\n/, /shop, /category/[slug], /products/[slug],\n/cart, /thank-you, /signin, /signup, /account"]
+        OrdersAPI["Secure /api/orders Route\n(Verifies Member session before auth.elevate)"]
+        PHProxy["PostHog SSR Reverse Proxy /kx/*\n(Adblocker resilient + PII masking)"]
+        Middleware["Session Recovery Middleware\n(Auto-clears revoked 403 wixSession cookies)"]
     end
 
-    subgraph WixPlatform["Backend Headless (Wix Stores, CMS, Members & CLI)"]
-        Stores["Wix Stores V3 & Categories\n(12 Tênis, Variantes, Modificador Design code)"]
-        Media["Wix Media CDN\n(24 Fotos + 12 Modelos GLB otimizados < 5 MB)"]
-        CMS["Wix CMS\nProductModels (público) + SavedDesigns (por membro)"]
-        Members["Wix Members & OAuth\n(Login, Google, Verificação e Recovery)"]
+    subgraph WixPlatform["Headless Backend (Wix Stores, CMS, Members & CLI)"]
+        Stores["Wix Stores V3 & Categories\n(12 Sneakers, Variants, Design code Modifier)"]
+        Media["Wix Media CDN\n(24 Studio Photos + 12 Optimized GLBs < 5 MB)"]
+        CMS["Wix CMS\nProductModels (public) + SavedDesigns (per-member)"]
+        Members["Wix Members & OAuth\n(Login, Google OAuth, Verification & Recovery)"]
         Ecom["Wix eCommerce Cart V2,\nHosted Checkout & Orders"]
-        EventExt["Evento de Backend Wix CLI\norder-paid-posthog (onOrderPaymentStatusUpdated)"]
+        EventExt["Wix CLI Backend Event\norder-paid-posthog (onOrderPaymentStatusUpdated)"]
     end
 
-    subgraph Analytics["Product Analytics & Observabilidade"]
-        PostHog["PostHog Cloud\n(Funil de Produto + Error Tracking 3D + order_paid)"]
+    subgraph Analytics["Product Analytics & Observability"]
+        PostHog["PostHog Cloud\n(Product Funnel + 3D Error Tracking + order_paid)"]
     end
 
     Pages --> Stores
@@ -81,78 +79,78 @@ flowchart TB
 
 ---
 
-## 🛠️ Stack Tecnológica
+## 🛠️ Tech Stack
 
-| Camada | Tecnologias | Papel na Arquitetura |
+| Layer | Technologies | Role |
 |---|---|---|
-| **Frontend & SSR** | **Astro 5** (`output: "server"`) + **React 18.3** + **TypeScript 5.8** | HTML renderizado no servidor com ilhas React apenas nos pontos interativos (filtros, 3D, carrinho, conta). |
-| **Design System & UI** | **Tailwind CSS v4** (`@tailwindcss/vite`) + **Lucide React** | Tokens únicos em `global.css`, grids em `site.css`, primitivos reutilizáveis e showcase vivo em `/design-system`. |
-| **3D / WebGL** | **Three.js 0.175** + **React Three Fiber 8** | Modelos `.glb` com compressão Meshopt, `RoomEnvironment` procedural, `Box3` framing e órbita 360° completa. |
-| **E-commerce Headless** | **Wix Headless** (`@wix/stores`, `@wix/ecom`, `@wix/redirects`, `@wix/categories`) | Catálogo V3, variantes, modificador `Design code`, Cart V2, cupons, Hosted Checkout e Orders. |
-| **Dados & Mídia** | **Wix Data CMS** (`@wix/data`) + **Wix Media CDN** | `ProductModels` (mapa de malhas + presets de cor) e `SavedDesigns` (isolado por `_owner`), além da CDN de fotos e GLBs. |
-| **Identidade** | **Wix Members** (`@wix/members` + `@wix/astro`) | Autenticação por cookie `HttpOnly`, Google OAuth, recuperação de senha e middleware resiliente a sessões revogadas. |
-| **Backend Events** | **Wix CLI `EVENT`** (`@wix/astro/builders`) | Webhook server-side em `orders.onOrderPaymentStatusUpdated` enviando receita de pedidos pagos para o PostHog. |
-| **Analytics & Qualidade** | **PostHog** + `astro check` + **Auditoria E2E/Visual (1440px & 390px)** | Telemetria de produto sem PII, rastreamento de erros 3D e validação visual desktop/mobile em cada entrega. |
+| **Frontend & SSR** | **Astro 5** (`output: "server"`) + **React 18.3** + **TypeScript 5.8** | Server-rendered pages hydrated selectively with React islands only where rich interactivity is required. |
+| **Design System & UI** | **Tailwind CSS v4** (`@tailwindcss/vite`) + **Lucide React** | Single source of truth for design tokens (`global.css`), isolated page layouts (`site.css`), and live `/design-system` showcase. |
+| **3D / WebGL** | **Three.js 0.175** + **React Three Fiber 8** | Meshopt-compressed `.glb` rendering, procedural `RoomEnvironment`, custom floor-standing `Box3` framing, and full 360° orbit. |
+| **Headless Commerce** | **Wix Headless** (`@wix/stores`, `@wix/ecom`, `@wix/redirects`, `@wix/categories`) | Catalog V3, variants, `Design code` free-text modifier, Cart V2, promo codes, Hosted Checkout, and Orders. |
+| **CMS & Media** | **Wix Data** (`@wix/data`) + **Wix Media CDN** | `ProductModels` (mesh-to-zone mapping & color presets) and member-scoped `SavedDesigns` (`_owner`), plus photo/GLB hosting. |
+| **Authentication** | **Wix Members** (`@wix/members` + `@wix/astro`) | `HttpOnly` session cookies, Google OAuth, email verification, recovery flow, and revoked-session recovery middleware. |
+| **Backend Events** | **Wix CLI `EVENT`** (`@wix/astro/builders`) | Server-side webhook on `orders.onOrderPaymentStatusUpdated` forwarding paid-order revenue to PostHog. |
+| **Analytics & QA** | **PostHog** + `astro check` + **E2E/Visual Audit (1440px & 390px)** | Zero-PII product analytics, WebGL error tracking, and desktop/mobile visual verification on every milestone. |
 
 ---
 
-## 🧠 Decisões de Arquitetura (ADRs)
+## 🧠 Architecture Decision Records (ADRs)
 
-### 1. Design System Primeiro (`/design-system`) antes das páginas de negócio
-Toda a identidade visual (paleta quente off-white, preto profundo, vermelho primário, tiles pastéis, tipografia `Barlow Condensed` + `Inter`, raios, sombras e estados de botão/input/badge) foi construída e validada em `/design-system` antes da Home. Páginas compõem primitivos e passam apenas classes de layout — eliminando qualquer cor hardcoded ou inconsistência visual.
+### 1. Design System First (`/design-system`) Before Business Pages
+All design tokens (warm off-white surfaces, near-black actions, primary red accent, pastel sneaker tiles, `Barlow Condensed` + `Inter` typography scale, radii, shadows, and interactive states) were built and visually verified at `/design-system` before building the storefront. Pages compose typed primitives and pass layout classes only — zero hardcoded colors in components.
 
-### 2. Mocks com o Mesmo Contrato (DTO) do Backend Real
-A vitrine inicial foi desenvolvida sobre mocks tipados com exatamente a mesma interface TypeScript da camada de dados do Wix Storefront. Quando os dados reais entraram, a integração foi uma troca limpa na fonte de dados, sem reescrever UI.
+### 2. Backend-Matched DTO Mocks
+Early storefront screens used typed mocks mirroring the exact Wix Storefront DTO contract. Connecting live Wix Stores data required swapping only the data-fetching layer with zero UI rewrites.
 
-### 3. 3D Performance-First & Zero Dependência de CDNs Externas
-- Os **12 modelos `.glb`** foram otimizados abaixo de **5 MB** (`1.77 MB – 4.53 MB`) mantendo malhas separadas por zona (`upper`, `sole`, `accent`, `laces`) para recoloração em tempo real.
-- O visualizador 3D carrega de forma **100% lazy no navegador** (protegido contra SSR — **0 KB de Three.js no bundle do servidor**).
-- Em vez de depender de CDNs externas ou wrappers pesados, usa `MeshoptDecoder` local, `RoomEnvironment` procedural, enquadramento manual por `Box3` com o tênis apoiado no piso e iluminação inferior para inspecionar a sola.
-- Os subpaths `three/examples/jsm/*` foram pré-empacotados no `vite.optimizeDeps.include` para eliminar erros `504` em imports dinâmicos.
-- Se WebGL estiver indisponível ou falhar, o componente registra o erro no PostHog e volta automaticamente para a galeria de fotos.
+### 3. Performance-First 3D with Zero External CDN Dependencies
+- All **12 `.glb` models** were optimized under **5 MB** (`1.77 MB – 4.53 MB`) while preserving discrete colorable meshes (`upper`, `sole`, `accent`, `laces`).
+- The 3D viewer loads **lazily on demand in the browser** behind an SSR guard (**0 KB of Three.js in the server bundle**).
+- Avoids external decoder/HDRI CDNs and heavy wrappers by using local `MeshoptDecoder`, procedural `RoomEnvironment`, custom `Box3` studio framing, and under-sole fill lighting for full 360° outsole inspection.
+- Pre-bundled `three/examples/jsm/*` subpaths in `vite.optimizeDeps.include` to prevent `504 Outdated Optimize Dep` errors during lazy imports.
+- Automatically falls back to studio photos and logs `viewer_3d_load_failed` / `captureException` to PostHog if WebGL is unavailable or fails.
 
-### 4. Fluxo de Personalização 3D → `Design code` até o Pedido
-- Todos os 12 produtos no Wix Stores V3 carregam o modificador `FREE_TEXT` opcional `Design code` (até 20 caracteres), garantido por script idempotente via REST V3.
-- Ao customizar qualquer parte em 3D (visitante ou membro logado), um código `KIX-XXXXXX` é gerado e sincronizado imediatamente no produto.
-- Membros logados salvam seus designs em `SavedDesigns` com controle de acesso por autor (`SITE_MEMBER` para inserir; `SITE_MEMBER_AUTHOR` para ler/editar/deletar).
-- No `/cart`, o código é exibido como badge junto ao **swatch circular proporcional** daquela combinação de cores e segue até o pedido no Wix.
+### 4. End-to-End 3D Customizer → `Design code` Flow
+- All 12 Wix Stores V3 products carry an optional `FREE_TEXT` modifier (`Design code`, max 20 chars), verified via an idempotent REST V3 management script.
+- Recoloring any part in 3D (guest or signed-in member) immediately generates and syncs a `KIX-XXXXXX` code into the product modifier.
+- Signed-in members persist designs to `SavedDesigns` with strict author-level permissions (`insert: SITE_MEMBER`, `read/update/remove: SITE_MEMBER_AUTHOR`).
+- `/cart` parses `Design code` from Wix Cart V2 line items and renders it alongside the matching **proportional circular swatch**, carrying the code cleanly into Checkout and Orders.
 
-### 5. Segurança Server-Side & Privacidade (Zero PII)
-- **`auth.elevate()` estritamente no servidor após validar sessão:** o endpoint `/api/orders` confirma primeiro o membro autenticado (`members.getCurrentMember()`), rejeita visitantes anônimos com `401`, filtra pedidos exclusivamente pelo `memberId`/`contactId` do chamador e envia `Cache-Control: private, no-store`.
-- **Resiliência de sessão:** middleware no Astro detecta cookies `wixSession` revogados (`403` / `SESSION_REVOKED`) após reset de senha, limpa o cookie e restaura o fluxo sem quebrar a navegação.
-- **Proxy Reverso PostHog (`/kx/*`):** coleta métricas pelo próprio domínio sem enviar e-mails, nomes, endereços ou textos digitados (termos de busca ou cupons).
+### 5. Server-Side Security & Privacy by Design (Zero PII)
+- **`auth.elevate()` strictly on the server after session verification:** `/api/orders` authenticates the caller first via `members.getCurrentMember()`, returns `401` for anonymous visitors, queries only orders owned by the caller's `memberId`/`contactId`, re-verifies ownership per record, and responds with `Cache-Control: private, no-store`.
+- **Revoked Session Resilience:** Astro middleware detects revoked `wixSession` cookies (`403` / `SESSION_REVOKED`) after password resets and transparently resets the cookie so the site never gets stuck.
+- **PostHog SSR Reverse Proxy (`/kx/*`):** Routes telemetry first-party, masks `$referrer`, and never transmits PII (email, name, address) or user-typed text (search queries or coupon inputs).
 
-### 6. Checkout Hospedado + Evento de Backend Idempotente (`order_paid`)
-- O checkout roda no **Wix Hosted Checkout** (PCI-compliant) com callbacks configurados para retornar em `/thank-you` (limpando o carrinho automaticamente) e `/cart` em caso de cancelamento.
-- A captura de receita (`order_paid`) ocorre **server-to-server** via extensão backend `EVENT` (`orders.onOrderPaymentStatusUpdated`), filtrando apenas transições reais para `PAID`, usando `$insert_id` para idempotência contra retentativas de webhook e `distinct_id` opaco (zero PII).
+### 6. Hosted Checkout + Idempotent Paid-Order Backend Event (`order_paid`)
+- Checkout runs on **Wix Hosted Checkout** (PCI-compliant) with callbacks returning to `/thank-you` (auto-refreshing/clearing the client cart) and `/cart` on cancellation.
+- Revenue tracking (`order_paid`) runs **server-to-server** via a Wix CLI `EVENT` extension (`orders.onOrderPaymentStatusUpdated`), firing only on true transitions into `PAID`, deduplicated via PostHog `$insert_id`, using an opaque `distinct_id` (zero PII) and server-only `POSTHOG_API_KEY`.
 
-### 7. Honestidade de Produto
-Nenhum dado falso foi inventado para "enfeitar" a interface: removemos estrelas/avaliações fictícias, promessas irreais de frete grátis ou devolução e botões de gateways não integrados (como Shop Pay). O resumo do carrinho informa de forma transparente: *"Shipping: Calculated at checkout"*.
-
----
-
-## 📋 Jornada de Engenharia (Spec-Driven · 13 Entregas)
-
-O projeto foi construído de forma incremental usando especificações autocontidas (1 plano por funcionalidade, aprovação prévia, commits atômicos, testes automatizados e auditoria visual em **1440px Desktop** e **390px Mobile**):
-
-1. **Design System (`/design-system`)** — Tokens centralizados, primitivos Astro + React e vitrine de estados.
-2. **Home Page (Mock DTO)** — Hero carrossel, categorias, novidades e destaques com contrato real.
-3. **Auth UI (`/signin` & `/signup`)** — Formulários completos com validação e estados de erro.
-4. **Wix Members & `/account`** — Login real, Google OAuth, recuperação de senha e middleware de sessão.
-5. **PostHog Reverse Proxy (`/kx/*`)** — Proxy SSR seguro com validação de path e mascaramento de referrer.
-6. **Catálogo & Seed Real** — 12 tênis, 11 categorias e 24 fotos carregadas no Wix Stores V3.
-7. **Home ao Vivo + Analytics** — Troca de mocks por dados reais e wrapper `track()` tipado.
-8. **Explore (`/shop` & `/category/[slug]`)** — Filtros combinados (preço, cor, busca, ordenação).
-9. **Página de Produto (`/products/[slug]`)** — Galeria, seletor de variantes, carrinho e recomendações.
-10. **Pipeline 3D & CMS `ProductModels`** — Upload de 12 `.glb` otimizados no Wix Media e schema CMS.
-11. **Visualizador 3D Interativo** — React Three Fiber *lazy*, sincronização de cores, órbita 360° + sola e fallback.
-12. **Customizador 3D & `SavedDesigns`** — Recoloração por zona, swatches proporcionais e persistência por membro.
-13. **Carrinho, Checkout, Pedidos & Evento Paid** — `/cart`, Wix Checkout → `/thank-you`, `/api/orders`, histórico em `/account` e evento backend `order-paid-posthog`.
+### 7. Honest Product Copy
+Even where design references included placeholder elements, no fake data was fabricated: fake review stars, unconfigured `"Free Shipping"` / `"30-day returns"` promises, and third-party gateways (Shop Pay) were intentionally omitted in favor of truthful messaging (`"Shipping: Calculated at checkout"`).
 
 ---
 
-## 📬 Contato
+## 📋 Engineering Methodology (Spec-Driven · 13 Milestones)
 
-Desenvolvido por **Daniel** — **[@DanteNero007](https://github.com/DanteNero007)**
+Built without *vibe coding* using self-contained feature specs (plan → approval gate → step-by-step atomic commits → automated checks → **1440px Desktop & 390px Mobile** screenshot audits → close-out):
 
-> Interessado em conversar sobre arquitetura Headless, WebGL/3D na web ou engenharia de software assistida por IA? Fique à vontade para entrar em contato!
+1. **Design System (`/design-system`)** — Centralized CSS tokens, Astro + React primitives, and live state showcase.
+2. **Home Page (DTO-Matched Mocks)** — Hero carousel, category strip, new arrivals, and highlights.
+3. **Auth UI (`/signin` & `/signup`)** — Split editorial layouts with client validation and error states.
+4. **Wix Members & `/account`** — Live auth, Google OAuth, password recovery, and revoked-session middleware.
+5. **PostHog Reverse Proxy (`/kx/*`)** — First-party SSR proxy with path validation and referrer masking.
+6. **Catalog Architecture & Seed** — 12 sneakers, 11 categories, and 24 studio photos seeded into Wix Stores V3.
+7. **Live Home + Product Analytics** — Swapped mocks for live Wix Stores data + typed `track()` catalog.
+8. **Explore (`/shop` & `/category/[slug]`)** — Combined price, color, search, and sort filters.
+9. **Product Detail Page (`/products/[slug]`)** — Gallery, color/size variants, cart actions, and recommendations.
+10. **3D Media Pipeline & `ProductModels` CMS** — 12 optimized `.glb` uploads to Wix Media + CMS metadata schema.
+11. **Interactive 3D Sneaker Viewer** — Lazy React Three Fiber viewer, live color sync, 360° outsole orbit, and photo fallback.
+12. **3D Customizer & `SavedDesigns`** — Per-zone recoloring, proportional swatches, and member-scoped CMS persistence.
+13. **Cart, Hosted Checkout, Orders & Paid Event** — `/cart`, Wix Checkout → `/thank-you`, `/api/orders`, Account Order History, and `order-paid-posthog` backend event.
+
+---
+
+## 📬 Contact
+
+Built by **Daniel** — **[@DanteNero007](https://github.com/DanteNero007)**
+
+> Interested in discussing Headless Commerce, WebGL/3D on the web, or Spec-Driven AI Engineering? Feel free to reach out!
