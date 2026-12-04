@@ -1,3 +1,6 @@
+
+
+
 # KIX 3D — E-commerce Headless de Tênis com Visualizador & Customizador 3D Interativo
 
 ![Status](https://img.shields.io/badge/Status-Portf%C3%B3lio%20%7C%20MVP%20Completo-2F6B3A?style=for-the-badge)
@@ -16,7 +19,8 @@
 
 > _Assista à navegação completa pela loja: Vitrine → Exploração com Filtros → Página de Produto → Visualizador 3D 360° (incluindo sola) → Customizador 3D por Partes → Swatches Proporcionais & Designs Salvos → Carrinho com `Design code` → Wix Hosted Checkout → Confirmação & Histórico de Pedidos._
 >
-> **[▶ Em breve: link do vídeo de demonstração](#)**
+> https://github.com/user-attachments/assets/58f9fee6-6ece-400c-a850-68cf131c0a5d
+
 
 ---
 
